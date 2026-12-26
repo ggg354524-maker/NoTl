@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="دليل نوتل لأعضاء ومشرفي قروبات تيليقرام: ابدأ مع البوت وتعرّف على أوامره بالأمثلة.">
+<meta name="color-scheme" content="dark light">
+<meta name="referrer" content="no-referrer">
+<title>نوتل | دليل القروب</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1122;--card:#131d33;--pill:#192945;--line:#2b3b59;--ink:#f3f6ff;--sub:#b1c0dc;--accent:#a4e5ff;--focus:#9de4ff;--nav-bg:#0b1122;--radius:20px;--inset:clamp(14px,4vw,24px);--safe-top:var(--tg-content-safe-area-inset-top,env(safe-area-inset-top,0px))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;font-size:15px;line-height:1.7}
+a{color:var(--accent);text-decoration:none}
+button,a,summary{-webkit-tap-highlight-color:transparent}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+p,h1,h2,h3{margin:0}
+.shell{max-inline-size:740px;margin:auto;padding-inline-start:max(var(--inset),env(safe-area-inset-right,0px));padding-inline-end:max(var(--inset),env(safe-area-inset-left,0px))}
+.svg-defs{position:absolute;inline-size:0;block-size:0;overflow:hidden}
+.icon{inline-size:21px;block-size:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}
+.brandbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-block:calc(9px + var(--safe-top)) 9px}
+.brandmark{display:flex;align-items:center;gap:8px;font-weight:850}
+.badge{display:grid;place-items:center;inline-size:29px;block-size:29px;color:#b9edff;background:#173755;border-radius:9px}
+.badge .icon{inline-size:17px;block-size:17px}
+.handle{font-size:12px;font-weight:700;color:var(--sub);min-block-size:44px;display:grid;place-items:center}
+.hero{position:relative;isolation:isolate;border-radius:26px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(86px,36%);gap:8px;align-items:center;padding:clamp(16px,5vw,30px);color:#f6fbff;background:radial-gradient(ellipse at 0% 38%,#253f83 0,transparent 65%),linear-gradient(145deg,#15254c,#122340 62%,#16365b);border:1px solid #3a5084}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;opacity:.18;background-image:radial-gradient(#b0c8f3 1px,transparent 1px);background-size:16px 16px;mask-image:linear-gradient(90deg,#000,transparent 78%)}
+.hero-copy,.art{min-inline-size:0}
+.eyebrow{color:#b4e9ff;font-size:12px;font-weight:800}
+h1{font-size:clamp(43px,12vw,72px);font-weight:900;line-height:1.14;margin-block:1px 7px}
+.tagline{color:#d7e6ff;font-weight:650;font-size:clamp(13px,3.8vw,18px);line-height:1.55;max-inline-size:29ch;margin-block-end:14px}
+.art{inline-size:100%;max-inline-size:225px;justify-self:center;block-size:auto;overflow:visible}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-block-size:46px;padding:8px 11px;line-height:1.4;border-radius:12px;color:#082136;background:#b1e9ff;font-weight:850;font-size:clamp(12px,3.6vw,15px)}
+.btn .icon{inline-size:16px;block-size:16px}
+.btn:hover{background:#d6f4ff}
+.jumpbar{z-index:3;background:var(--nav-bg);position:sticky;top:var(--safe-top);border-block-end:1px solid var(--line);margin-block-start:10px}
+.jumpbar .shell{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-block:7px}
+.jumpbar a{min-block-size:44px;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:0 12px;border:1px solid var(--line);border-radius:11px;font-size:12px;font-weight:800;color:var(--ink);background:var(--card)}
+.jumpbar a:hover{color:var(--accent);border-color:var(--accent)}
+.jumpbar .icon{inline-size:15px;block-size:15px;color:var(--accent)}
+section,footer,details{scroll-margin-top:calc(78px + var(--safe-top))}
+section{padding-block-start:26px}
+.kicker{font-size:12px;font-weight:850;color:var(--accent);margin-block-end:1px}
+h2{font-weight:900;font-size:clamp(23px,5.8vw,32px);line-height:1.28}
+.dek{color:var(--sub);margin-block:6px 12px;font-size:14px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.steps li{display:flex;align-items:flex-start;gap:9px;background:var(--card);padding:10px;border:1px solid var(--line);border-radius:14px}
+.step-no{display:grid;place-items:center;flex:none;inline-size:25px;block-size:25px;border-radius:8px;background:var(--pill);color:var(--accent);font-size:13px;font-weight:900;line-height:1}
+.steps strong{display:block;font-size:13px;font-weight:850;line-height:1.45}
+.steps small{display:block;color:var(--sub);font-size:12px;line-height:1.55;margin-block-start:3px}
+.cardstack{display:grid;gap:8px}
+details{border:1px solid var(--line);border-radius:var(--radius);background:var(--card)}
+summary{min-block-size:68px;display:grid;grid-template-columns:39px minmax(0,1fr) 18px;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;list-style:none;border-radius:inherit}
+summary::-webkit-details-marker{display:none}
+.tile{display:grid;place-items:center;inline-size:39px;block-size:39px;border-radius:12px;background:var(--pill);color:var(--accent)}
+summary strong{display:block;font-weight:850;font-size:15px;line-height:1.45}
+summary small{display:block;color:var(--sub);font-size:12px;line-height:1.45;margin-block-start:2px}
+.caret{inline-size:17px;block-size:17px;color:var(--sub);transition:transform .16s ease}
+details[open] .caret{transform:rotate(180deg);color:var(--accent)}
+.bodycopy{margin-inline:13px;padding-block:11px 14px;border-block-start:1px solid var(--line);font-size:14px}
+.bodycopy>p+p,.bodycopy>p+ul,.bodycopy>ul+p{margin-block-start:9px}
+.bodycopy ul{margin-block:0;padding-inline-start:19px}
+.bodycopy li+li{margin-block-start:5px}
+.cmd{color:var(--accent);background:var(--pill);padding:1px 5px;border-radius:5px;font:inherit;font-weight:800;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.note{color:var(--sub);background:var(--pill);padding:9px 10px;border-radius:9px;font-size:13px}
+.ranks{display:flex;gap:5px;flex-wrap:wrap;margin-block:9px;color:var(--accent)}
+.ranks bdi{background:var(--pill);border-radius:8px;padding:3px 8px;font-size:12px;font-weight:850}
+footer{margin-block:23px max(20px,env(safe-area-inset-bottom,0px));padding:12px 0 0;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-block-start:1px solid var(--line)}
+footer p{font-weight:850;font-size:14px}
+footer a{display:inline-flex;align-items:center;min-block-size:44px;font-weight:850;font-size:13px}
+.local-games{display:grid;gap:10px}
+.game-ui{display:grid;gap:10px;justify-items:stretch}
+.game-board{display:grid;gap:6px;inline-size:min(100%,290px);justify-self:center;direction:ltr}
+.game-board.xo{grid-template-columns:repeat(3,minmax(0,1fr));max-inline-size:232px}
+.game-board.memory{grid-template-columns:repeat(4,minmax(0,1fr))}
+.game-ui button{font:inherit;cursor:pointer;color:var(--ink);border:1px solid var(--line);background:var(--pill);border-radius:9px;min-block-size:44px;font-weight:800}
+.game-ui button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.game-ui button[aria-disabled="true"]{cursor:default}
+.game-board button{aspect-ratio:1.2;font-size:clamp(24px,7vw,32px);line-height:1}
+.game-board button:not([aria-disabled="true"]):hover,.game-reset:hover{border-color:var(--accent)}
+.game-board button[data-mark="X"],.game-board button.revealed{color:var(--accent)}
+.game-board button.matched{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.game-status{min-block-size:24px;color:var(--ink);font-weight:800}
+.game-controls{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap;color:var(--sub);font-size:12px}
+.game-reset{padding-inline:10px}
+@media (min-width:620px){.local-games{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+@media (min-width:620px){.steps{grid-template-columns:repeat(4,minmax(0,1fr))}.hero{padding-inline:32px 26px}.cardstack{gap:10px}.bodycopy{margin-inline:16px}}
+@media (max-width:340px){.jumpbar a{padding-inline:8px}.steps li{gap:6px;padding:8px}.hero{grid-template-columns:minmax(0,1fr) minmax(72px,32%);gap:4px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.caret{transition:none}}
+</style>
+</head>
+<body id="top">
+<svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+ <symbol id="i-robot" viewBox="0 0 24 24"><path d="M12 4v3m-6 4H4m16 0h-2M4 15h2m12 0h2"/><rect x="6" y="7" width="12" height="12" rx="3"/><path d="M10 13h.1m3.9 0h.1m-3.1 3h2"/></symbol>
+ <symbol id="i-plane" viewBox="0 0 24 24"><path d="m21 3-6 18-4-8-8-4 18-6Zm0 0L11 13"/></symbol>
+ <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 2.3 7.7L22 12l-7.7 2.3L12 22l-2.3-7.7L2 12l7.7-2.3L12 2Z"/></symbol>
+ <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.1M4 12h.1M4 18h.1"/></symbol>
+ <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-3.7 8-10V5l-8-3-8 3v7c0 6.3 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
+ <symbol id="i-rank" viewBox="0 0 24 24"><path d="m3 7 5 4 4-7 4 7 5-4-2 10H5L3 7Zm3 13h12"/></symbol>
+ <symbol id="i-whisper" viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-8 7.5H5l1.5-3.2A7 7 0 0 1 4 11.5 8 7.5 0 0 1 12 4a8 7.5 0 0 1 8 7.5Z"/><path d="M9 11.5h.1m2.9 0h.1m2.9 0h.1"/></symbol>
+ <symbol id="i-game" viewBox="0 0 24 24"><path d="M8 8h8a4 4 0 0 1 3.7 2.5l1.3 4a2.5 2.5 0 0 1-4 2.7l-2.1-1.7H9.1L7 17.2a2.5 2.5 0 0 1-4-2.7l1.3-4A4 4 0 0 1 8 8Zm0 2v4m-2-2h4m5-.5h.1m2 2h.1"/></symbol>
+ <symbol id="i-weather" viewBox="0 0 24 24"><path d="M6 16a3 3 0 0 1 2.8-3 4 4 0 1 1 7.8-1.2 3.2 3.2 0 1 1 .2 6.4H8.5A2.4 2.4 0 0 1 6 16Zm-1-6a3.5 3.5 0 1 1 5.1-4.7M6 2v1M2.4 4.1l1 .8m-.2 5.2-1 .7"/></symbol>
+ <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1v14"/></symbol>
+ <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M5 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1H5Z"/></symbol>
+ <symbol id="i-link" viewBox="0 0 24 24"><path d="m10 14 4-4M8.5 15.5l-1 1a3.5 3.5 0 0 1-5-5l4-4a3.5 3.5 0 0 1 5 0m1 9a3.5 3.5 0 0 0 5 0l4-4a3.5 3.5 0 0 0-5-5l-1 1"/></symbol>
+ <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+</svg>
+<header class="shell">
+ <div class="brandbar">
+  <div class="brandmark"><span class="badge"><svg class="icon" aria-hidden="true"><use href="#i-robot"/></svg></span><span>دليل نوتل</span></div>
+  <a class="handle" data-telegram href="https://t.me/notelllbot"><bdi dir="ltr">@notelllbot</bdi></a>
+ </div>
+ <div class="hero">
+  <div class="hero-copy">
+   <p class="eyebrow">بوت قروبات تيليقرام</p>
+   <h1>نوتل</h1>
+   <p class="tagline">رتّب قروبك، احمه، وخلّ فيه جو.</p>
+   <a class="btn" data-telegram href="https://t.me/notelllbot?startgroup=true"><svg class="icon" aria-hidden="true"><use href="#i-plane"/></svg>أضف نوتل لقروبك</a>
+  </div>
+  <svg class="art" viewBox="0 0 190 182" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+   <defs>
+    <linearGradient id="orb" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#75e1ff"/><stop offset="1" stop-color="#6572ec"/></linearGradient>
+    <linearGradient id="shell" x2=".95" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#effaff"/><stop offset=".4" stop-color="#a7deff"/><stop offset="1" stop-color="#7998ff"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#84a6ff" stop-opacity=".45"/><stop offset="1" stop-color="#84a6ff" stop-opacity="0"/></radialGradient>
+   </defs>
+   <circle cx="94" cy="91" r="89" fill="url(#glow)"/>
+   <circle cx="94" cy="88" r="73" fill="none" stroke="#8ba9fb" stroke-opacity=".32"/>
+   <ellipse cx="94" cy="90" rx="90" ry="38" transform="rotate(-29 94 90)" fill="none" stroke="#92b4ff" stroke-opacity=".57" stroke-width="1.2"/>
+   <ellipse cx="94" cy="145" rx="43" ry="7" fill="#10194f" opacity=".66"/>
+   <path d="M94 53V37" stroke="#aee9ff" stroke-width="4" stroke-linecap="round"/><circle cx="94" cy="32" r="6" fill="#aee9ff"/>
+   <rect x="34" y="74" width="18" height="38" rx="7" fill="url(#orb)"/><rect x="136" y="74" width="18" height="38" rx="7" fill="url(#orb)"/>
+   <rect x="44" y="51" width="100" height="81" rx="28" fill="url(#shell)" stroke="#ddf7ff" stroke-width="1.4"/>
+   <rect x="55" y="65" width="78" height="49" rx="17" fill="#111e45" stroke="#758de6" stroke-width="1.4"/>
+   <rect x="71" y="79" width="9" height="13" rx="4.5" fill="#a7efff"/><rect x="108" y="79" width="9" height="13" rx="4.5" fill="#a7efff"/>
+   <path d="M88 95q6 6 12 0" fill="none" stroke="#a7efff" stroke-width="2.6" stroke-linecap="round"/>
+   <path d="m154 34 2.6 6.7 6.4 2.3-6.4 2.5-2.6 6.5-2.4-6.5-6.6-2.5 6.6-2.3Zm-124 75 1.7 4.4 4.3 1.6-4.3 1.7-1.7 4.3-1.6-4.3L24 115l4.4-1.6Z" fill="#c5f2ff"/>
+   <circle cx="163" cy="112" r="3" fill="#a2bbff"/><circle cx="38" cy="43" r="2.5" fill="#a2bbff"/><circle cx="119" cy="154" r="2" fill="#a2bbff"/>
+  </svg>
+ </div>
+</header>
+<nav class="jumpbar" aria-label="أقسام الدليل"><div class="shell">
+ <a href="#start"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg>البداية</a>
+ <a href="#guide"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>الأوامر</a>
+ <a href="#play"><svg class="icon" aria-hidden="true"><use href="#i-game"/></svg>العب هنا</a>
+</div></nav>
+<main class="shell">
+ <section id="start" aria-labelledby="start-title">
+  <p class="kicker">ابدأ من هنا</p>
+  <h2 id="start-title">جولة سريعة</h2>
+  <p class="dek">الأوامر تكتبها في شات القروب، مو في هالصفحة.</p>
+  <ol class="steps">
+   <li><span class="step-no" aria-hidden="true">١</span><div><strong>أضف نوتل</strong><small>اضغط زر الإضافة واختر قروبك.</small></div></li>
+   <li><span class="step-no" aria-hidden="true">٢</span><div><strong>خلّه مشرف</strong><small>أعطه بس الأذونات اللي يحتاجها.</small></div></li>
+   <li><span class="step-no" aria-hidden="true">٣</span><div><strong>فحص البوت</strong><small>اكتب الأمر عشان تتأكد من أذوناته.</small></div></li>
+   <li><span class="step-no" aria-hidden="true">٤</span><div><strong>القوائم</strong><small>اكتب الأمر وتصفّح خيارات نوتل.</small></div></li>
+  </ol>
+ </section>
+ <section id="guide" aria-labelledby="guide-title">
+  <p class="kicker">دليل الأوامر</p>
+  <h2 id="guide-title">وش يقدر يسوي نوتل؟</h2>
+  <p class="dek">اضغط على أي قسم عشان تشوف أوامره وأمثلة عليها.</p>
+  <div class="cardstack">
+   <details id="locks" open>
+    <summary><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span><span><strong>الحماية والأقفال</strong><small>حدّد وش ينرسل في القروب</small></span><svg class="icon caret" aria-hidden="true"><use href="#i-down"/></svg></summary>
+    <div class="bodycopy">
+     <ul>
+      <li><code class="cmd">قفل الصور</code> يمنع الصور حسب إعدادات القروب.</li>
+      <li><code class="cmd">فتح الصور</code> يرجّع السماح بإرسالها.</li>
+      <li><code class="cmd">فتح الصور ميث</code> يسمح بالصور لرتبة ميث وفوق.</li>
+      <li><code class="cmd">الأقفال المفعّلة</code> يوريك وش المقفّل حاليًا.</li>
+     </ul>
+     <p class="note">أوامر التغيير تحتاج الصلاحية المناسبة. جرّب نفس الصيغة مع الروابط: <code class="cmd">قفل الروابط</code> و<code class="cmd">فتح الروابط</code>.</p>
+    </div>
+   </details>
+   <details id="ranks">
+    <summary><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-rank"/></svg></span><span><strong>الرتب</strong><small>اعرف رتبتك وصلاحيات الإشراف</small></span><svg class="icon caret" aria-hidden="true"><use href="#i-down"/></svg></summary>
+    <div class="bodycopy">
+     <p>هذي أسماء الرتب الأساسية اللي يعرضها نوتل:</p>
+     <div class="ranks"><bdi dir="ltr">Owner 🎖️</bdi><bdi dir="ltr">Dev</bdi><bdi dir="ltr">Dev 2</bdi><bdi dir="ltr">Extra</bdi><bdi dir="ltr">Myth</bdi><bdi dir="ltr">Moderator</bdi><bdi dir="ltr">Member</bdi></div>
+     <p>اكتب <code class="cmd">رتبتي</code> لرتبتك، أو رد على عضو واكتب <code class="cmd">رتبته</code>.</p>
+     <p>لإدارة القروب: <code class="cmd">صلاحياتي</code> يعرض صلاحياتك في تيليقرام، و<code class="cmd">صلاحياته</code> بالرد يعرض صلاحيات العضو. رتب نوتل تختلف عن إشراف تيليقرام.</p>
+    </div>
+   </details>
+   <details id="whisper">
+    <summary><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-whisper"/></svg></span><span><strong>الهمس</strong><small>أرسل همسة بدون ما يظهر نصها بالقروب</small></span><svg class="icon caret" aria-hidden="true"><use href="#i-down"/></svg></summary>
+    <div class="bodycopy"><p>رد على رسالة العضو واكتب <code class="cmd">اهمس</code> لحالها. اضغط «اهمس هنا» واكتب همستك في خاص نوتل.</p><p>يظهر في القروب تنبيه مع زر فتح الهمسة، والنص ما ينشر في القروب. يقدر المستلم وحده يفتحها مرة واحدة خلال خمس دقايق.</p></div>
+   </details>
+   <details id="ai">
+    <summary><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg></span><span><strong>الذكاء الاصطناعي</strong><small>اسأل نوتل بعد ما توافق بنفسك</small></span><svg class="icon caret" aria-hidden="true"><use href="#i-down"/></svg></summary>
+    <div class="bodycopy">
+     <p>إذا خدمة الذكاء مجهّزة في البوت، يقدر مشرف تيليقرام يشغّلها للقروب بـ<code class="cmd">تفعيل الذكاء</code>. بعدها، للبالغين فقط: اكتب <code class="cmd">موافقة الذكاء</code>، ثم نادِ نوتل أو رد عليه بسؤالك.</p>
+     <p class="note">نوتل يرسل نص سؤالك فقط إلى <bdi dir="ltr">Gemini</bdi> من <bdi dir="ltr">Google</bdi>، بدون سجل أو اقتباس. قد تستخدم <bdi dir="ltr">Google</bdi> النص والرد لتحسين خدماتها وقد يطلع عليهما مراجعون. لا تكتب أسماء أو بيانات شخصية أو سرية. لسحب موافقتك اكتب <code class="cmd">إلغاء موافقة الذكاء</code>.</p>
+    </div>
+   </details>
+   <details id="games">
+    <summary><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-game"/></svg></span><span><strong>الألعاب</strong><small>العب مع اللي في القروب</small></span><svg class="icon caret" aria-hidden="true"><use href="#i-down"/></svg></summary>
+    <div class="bodycopy"><p>اكتب <code class="cmd">الألعاب</code> عشان تفتح القائمة وتختار لعبة مثل الحروف أو التخمين. واكتب <code class="cmd">نقاطي</code> عشان تشوف نقاطك.</p><p><a href="#play">أو جرّب ألعاب هالصفحة</a>، ونقاطها منفصلة عن القروب.</p></div>
+   </details>
+   <details id="weather">
+    <summary><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-weather"/></svg></span><span><strong>الطقس</strong><small>اعرف الجو في مدينتك</small></span><svg class="icon caret" aria-hidden="true"><use href="#i-down"/></svg></summary>
+    <div class="bodycopy"><p>اكتب <code class="cmd">الطقس الرياض</code>، وبدّل «الرياض» باسم المدينة اللي تبيها. يطلع لك وضع الجو الحالي من غير ما تشارك موقعك. تقدر تستخدمه في القروب أو الخاص.</p></div>
+   </details>
+   <details id="article">
+    <summary><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span><span><strong>مقال</strong><small>تسع عبارات ونصائح خفيفة</small></span><svg class="icon caret" aria-hidden="true"><use href="#i-down"/></svg></summary>
+    <div class="bodycopy"><p>اكتب <code class="cmd">مقال</code>. نوتل يختار لك من خمس بطاقات، في كل وحدة تسع عبارات، ويتجنب تكرار نفس البطاقة مرتين ورا بعض في القروب.</p></div>
+   </details>
+   <details id="profile">
+    <summary><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-person"/></svg></span><span><strong>معلوماتي</strong><small>بطاقتك ونشاطك في القروب</small></span><svg class="icon caret" aria-hidden="true"><use href="#i-down"/></svg></summary>
+    <div class="bodycopy"><p>اكتب <code class="cmd">معلوماتي</code> عشان تشوف اسمك، ويوزرك إذا عندك واحد، ورتبتك، ونشاطك ونقاطك.</p><p class="note">أول ظهور يعني أول رسالة سجّلها نوتل لك في هالقروب من النسخة اللي تدعم الميزة، مو تاريخ دخولك أو إنشاء حسابك.</p></div>
+   </details>
+   <details id="help">
+    <summary><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg></span><span><strong>شرح</strong><small>الدليل السريع داخل الشات</small></span><svg class="icon caret" aria-hidden="true"><use href="#i-down"/></svg></summary>
+    <div class="bodycopy"><p>اكتب <code class="cmd">شرح</code> في القروب عشان يطلع لك دليل الأوامر. للمشرف المصرّح: <code class="cmd">تعطيل أمر اهمس</code> يوقف أمر الهمس، و<code class="cmd">تفعيل أمر اهمس</code> يرجّعه.</p></div>
+   </details>
+   <details id="invite">
+    <summary><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></span><span><strong>الرابط</strong><small>اطلب رابط القروب من نوتل</small></span><svg class="icon caret" aria-hidden="true"><use href="#i-down"/></svg></summary>
+    <div class="bodycopy"><p>اكتب <code class="cmd">الرابط</code> أو <code class="cmd">رابط</code>. إذا القروب عام، يرسل نوتل رابطه. إذا خاص، لازم اللي يطلبه يكون راعي القروب أو مشرف عنده إذن الدعوة، ونوتل بعد عنده الإذن. الرابط الخاص يطلب موافقة على الانضمام وينتهي بعد ساعة.</p></div>
+   </details>
+  </div>
+ </section>
+ <section id="play" aria-labelledby="play-title">
+  <p class="kicker">لعب داخل الصفحة</p>
+  <h2 id="play-title">خلّنا نلعب</h2>
+  <p class="dek">النتائج هنا ما تنرسل لنوتل وتختفي إذا قفلت الصفحة.</p>
+  <noscript><p class="note">الألعاب تحتاج جافاسكربت. تقدر تكمل قراءة الدليل بدونها.</p></noscript>
+  <div class="local-games">
+   <details id="play-xo" open>
+    <summary><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-game"/></svg></span><span><strong>إكس أو</strong><small>صفّ ثلاث علامات قبل نوتل</small></span><svg class="icon caret" aria-hidden="true"><use href="#i-down"/></svg></summary>
+    <div class="bodycopy game-ui">
+     <p id="xo-status" class="game-status" role="status">دورك، أنت <bdi dir="ltr">X</bdi>.</p>
+     <div id="xo-board" class="game-board xo" role="group" aria-label="لوحة إكس أو"></div>
+     <div class="game-controls"><span id="xo-score">أنت ٠ · نوتل ٠ · تعادل ٠</span><button type="button" class="game-reset" id="xo-reset">جولة جديدة</button></div>
+    </div>
+   </details>
+   <details id="play-memory">
+    <summary><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg></span><span><strong>لعبة الذاكرة</strong><small>لقّط الرمزين المتشابهين</small></span><svg class="icon caret" aria-hidden="true"><use href="#i-down"/></svg></summary>
+    <div class="bodycopy game-ui">
+     <p id="mem-status" class="game-status" role="status">اقلب أي بطاقة.</p>
+     <div id="mem-board" class="game-board memory" role="group" aria-label="بطاقات الذاكرة"></div>
+     <div class="game-controls"><span id="mem-score">الأزواج ٠ من ٤ · المحاولات ٠</span><button type="button" class="game-reset" id="mem-reset">خلط البطاقات</button></div>
+    </div>
+   </details>
+  </div>
+ </section>
+ <footer id="developer"><p>المطور: يزن المالكي</p><a data-telegram href="https://t.me/p9omo"><bdi dir="ltr">@p9omo</bdi></a></footer>
+</main>
+<script>
+(() => {
+  'use strict';
+  // The guide works offline. On HTTPS the official Telegram SDK adds client chrome and theme support.
+  const renderTelegram = () => {
+    const app = window.Telegram && window.Telegram.WebApp;
+    if (!app || !app.platform || app.platform === 'unknown') return;
+    const root = document.documentElement;
+    const colors = { '--bg': 'bg_color', '--nav-bg': 'bg_color', '--card': 'section_bg_color', '--ink': 'text_color' };
+    const hex = (value) => typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value);
+    const theme = () => {
+      const params = app.themeParams || {};
+      for (const [css, key] of Object.entries(colors)) {
+        const value = key === 'section_bg_color' ? params.section_bg_color || params.secondary_bg_color : params[key];
+        if (hex(value)) root.style.setProperty(css, value);
+        else root.style.removeProperty(css);
+      }
+      const light = app.colorScheme === 'light';
+      root.style.colorScheme = light ? 'light' : 'dark';
+      const palette = light
+        ? { '--bg':'#f2f5fa','--nav-bg':'#f2f5fa','--card':'#ffffff','--ink':'#13213b','--sub':'#475671','--line':'#c7d3e6','--accent':'#075484','--pill':'#e4f0fa','--focus':'#0870ae' }
+        : { '--sub':'#b1c0dc','--line':'#2b3b59','--accent':'#a4e5ff','--pill':'#192945','--focus':'#9de4ff' };
+      for (const [css, value] of Object.entries(palette)) {
+        if (!(css in colors) || !root.style.getPropertyValue(css)) root.style.setProperty(css, value);
+      }
+    };
+    theme();
+    if (typeof app.onEvent === 'function') app.onEvent('themeChanged', theme);
+    if (typeof app.ready === 'function') app.ready();
+    if (typeof app.expand === 'function') app.expand();
+    for (const link of document.querySelectorAll('[data-telegram]')) {
+      link.addEventListener('click', (event) => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        if (typeof app.openTelegramLink !== 'function') return;
+        try { app.openTelegramLink(link.href); event.preventDefault(); } catch (_) { /* Normal link remains usable. */ }
+      });
+    }
+  };
+  if (window.Telegram && window.Telegram.WebApp) renderTelegram();
+  else if (location.protocol === 'https:') {
+    const sdk = document.createElement('script');
+    sdk.src = 'https://telegram.org/js/telegram-web-app.js';
+    sdk.referrerPolicy = 'no-referrer';
+    sdk.addEventListener('load', renderTelegram, { once: true });
+    document.head.appendChild(sdk);
+  }
+  const showLinkedCard = () => {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target && target.tagName === 'DETAILS') target.open = true;
+  };
+  window.addEventListener('hashchange', showLinkedCard);
+  showLinkedCard();
+
+  // Games are played in memory only; no identifiers, persistence or network calls.
+  const get = (id) => document.getElementById(id);
+  const number = new Intl.NumberFormat('ar-SA-u-nu-arab');
+  const n = (value) => number.format(value);
+  const makeButtons = (board, size, onPlay) => Array.from({length:size}, (_, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.addEventListener('click', () => onPlay(index));
+    board.appendChild(button);
+    return button;
+  });
+  const xoStatus = get('xo-status');
+  const xoScore = get('xo-score');
+  const rows = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  const wins = { X:0, O:0, draw:0 };
+  const lineFor = (mark) => rows.find((line) => line.every((i) => xo[i] === mark));
+  let xo, xoEnded, xoWaiting, xoTimer, winningLine;
+  const squares = makeButtons(get('xo-board'), 9, (i) => {
+    if (xoEnded || xoWaiting || xo[i]) return;
+    xo[i] = 'X';
+    if (finishXO('X')) return;
+    xoWaiting = true;
+    xoStatus.textContent = 'دور نوتل…';
+    renderXO();
+    xoTimer = window.setTimeout(() => {
+      const empty = xo.flatMap((mark, index) => mark ? [] : [index]);
+      const trial = (mark) => empty.find((index) => {
+        xo[index] = mark;
+        const won = Boolean(lineFor(mark));
+        xo[index] = '';
+        return won;
+      });
+      const pick = trial('O') ?? trial('X') ?? (!xo[4] ? 4 : empty[Math.floor(Math.random() * empty.length)]);
+      xo[pick] = 'O';
+      xoWaiting = false;
+      if (!finishXO('O')) {
+        xoStatus.textContent = 'دورك، اختر خانة فاضية.';
+        renderXO();
+      }
+    }, 240);
+  });
+  const renderXO = () => {
+    squares.forEach((button, index) => {
+      const mark = xo[index];
+      button.textContent = mark;
+      button.dataset.mark = mark;
+      button.classList.toggle('matched', winningLine.includes(index));
+      button.setAttribute('aria-label', 'خانة ' + n(index + 1) + ': ' + (mark === 'X' ? 'إكس' : mark === 'O' ? 'أو' : 'فاضية'));
+      button.setAttribute('aria-disabled', Boolean(mark || xoEnded || xoWaiting).toString());
+    });
+    xoScore.textContent = `أنت ${n(wins.X)} · نوتل ${n(wins.O)} · تعادل ${n(wins.draw)}`;
+  };
+  const finishXO = (mark) => {
+    winningLine = lineFor(mark) || [];
+    if (!winningLine.length && xo.some((square) => !square)) return false;
+    xoEnded = true;
+    if (winningLine.length) {
+      wins[mark]++;
+      xoStatus.textContent = mark === 'X' ? 'فزت! تبي جولة ثانية؟' : 'نوتل فاز هالمرة.';
+    } else {
+      wins.draw++;
+      xoStatus.textContent = 'تعادل! ما بقيت ولا خانة.';
+    }
+    renderXO();
+    return true;
+  };
+  const resetXO = () => {
+    window.clearTimeout(xoTimer);
+    xo = Array(9).fill('');
+    xoEnded = xoWaiting = false;
+    winningLine = [];
+    xoStatus.textContent = 'دورك، أنت إكس.';
+    renderXO();
+  };
+  get('xo-reset').addEventListener('click', resetXO);
+  resetXO();
+
+  const memStatus = get('mem-status');
+  const memScore = get('mem-score');
+  const faces = [['✦','نجمة'],['●','دائرة'],['▲','مثلث'],['◆','معيّن']];
+  let deck, shown, matched, tries, memoryTimer;
+  const cards = makeButtons(get('mem-board'), 8, (index) => {
+    if (shown.length === 2 || shown.includes(index) || matched.has(index)) return;
+    shown.push(index);
+    if (shown.length === 1) {
+      memStatus.textContent = 'دور البطاقة اللي تشبهها.';
+    } else {
+      tries++;
+      const [first, second] = shown;
+      if (deck[first] === deck[second]) {
+        matched.add(first);
+        matched.add(second);
+        shown = [];
+        memStatus.textContent = matched.size === deck.length ? `لقيت كل الأزواج في ${n(tries)} محاولات!` : 'لقيت زوج! كمّل.';
+      } else {
+        memStatus.textContent = 'مختلفتين، جرّب من جديد.';
+        memoryTimer = window.setTimeout(() => { shown = []; renderMemory(); }, 700);
+      }
+    }
+    renderMemory();
+  });
+  const renderMemory = () => {
+    cards.forEach((button, index) => {
+      const found = matched.has(index);
+      const visible = found || shown.includes(index);
+      const [icon, name] = faces[deck[index]];
+      button.textContent = visible ? icon : '؟';
+      button.classList.toggle('matched', found);
+      button.classList.toggle('revealed', visible);
+      button.setAttribute('aria-label', 'بطاقة ' + n(index + 1) + ': ' + (visible ? name + (found ? '، مطابقة' : '') : 'مقلوبة'));
+      button.setAttribute('aria-disabled', Boolean(found || visible || shown.length === 2).toString());
+    });
+    memScore.textContent = `الأزواج ${n(matched.size / 2)} من ${n(faces.length)} · المحاولات ${n(tries)}`;
+  };
+  const resetMemory = () => {
+    window.clearTimeout(memoryTimer);
+    deck = [0,1,2,3,0,1,2,3];
+    for (let i = deck.length - 1; i > 0; i--) {
+      const index = Math.floor(Math.random() * (i + 1));
+      [deck[i], deck[index]] = [deck[index], deck[i]];
+    }
+    shown = [];
+    matched = new Set();
+    tries = 0;
+    memStatus.textContent = 'اقلب أي بطاقة.';
+    renderMemory();
+  };
+  get('mem-reset').addEventListener('click', resetMemory);
+  resetMemory();
+})();
+</script>
+</body>
+</html>
